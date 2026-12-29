@@ -1,0 +1,56 @@
+name: Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12", "3.14"]
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check that the code compiles
+        run: python -m compileall -q src run.py experiments.py
+
+      - name: Run the tests
+        run: python -m pytest -q tests
+
+      - name: Smoke test of the command-line runner
+        run: |
+          python run.py --algo greedy --set B --stride 50 --out "$RUNNER_TEMP/greedy_B.csv"
+          python run.py --algo lpt --set A --stride 50 --out "$RUNNER_TEMP/lpt_A.csv"
+          python run.py --algo spt --set A --stride 50 --out "$RUNNER_TEMP/spt_A.csv"
+          python run.py --algo sa --set B --workers 5 --stride 100 --out "$RUNNER_TEMP/sa_B.csv"
+          python run.py --algo tabu --set A --neighbors 10 --stride 50 --out "$RUNNER_TEMP/tabu_A.csv"
+          python run.py --algo ga --population 20 --generations 5 --set B --stride 100 --out "$RUNNER_TEMP/ga_B.csv"
+          python run.py --algo bb --set B --stride 100 --time-limit 5 --out "$RUNNER_TEMP/bb_B.csv"
