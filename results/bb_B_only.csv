@@ -1,0 +1,2 @@
+n,molds,class,instance,lower_bound,basic_bound,file_bound,mold_bound,makespan,gap_pct,reaches_lb,mold_bound_binding,time_s,nodes,optimal,root_lb,final_lb,initial_ub
+60,10,6,9,780,780,,763,784,0.5128205128205128,False,False,600.0003146999516,249550336,False,780,780,784
