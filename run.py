@@ -42,12 +42,12 @@ def summarise(rows, label, keyfn):
     groups = defaultdict(list)
     for r in rows:
         groups[keyfn(r)].append(r)
-    print(f"{'by ' + label:<12}{'#inst':>6}{'mean gap %':>12}{'max gap %':>11}{'= LB':>8}{'mean ms':>10}")
+    print(f"{'by ' + label:<12}{'#inst':>6}{'mean gap %':>12}{'max gap %':>11}{'= LB':>8}{'mean ms':>13}")
     for k in sorted(groups):
         g = groups[k]
         print(f"{k:<12}{len(g):>6}{mean(r['gap_pct'] for r in g):>12.3f}"
               f"{max(r['gap_pct'] for r in g):>11.3f}"
-              f"{sum(r['reaches_lb'] for r in g):>8}{1000 * mean(r['time_s'] for r in g):>10.3f}")
+              f"{sum(r['reaches_lb'] for r in g):>8}{1000 * mean(r['time_s'] for r in g):>13.3f}")
     print()
 
 
