@@ -52,5 +52,5 @@ jobs:
           python run.py --algo spt --set A --stride 50 --out "$RUNNER_TEMP/spt_A.csv"
           python run.py --algo sa --set B --workers 5 --stride 100 --out "$RUNNER_TEMP/sa_B.csv"
           python run.py --algo tabu --set A --neighbors 10 --stride 50 --out "$RUNNER_TEMP/tabu_A.csv"
-          python run.py --algo ga --population 20 --generations 5 --set B --stride 100 --out "$RUNNER_TEMP/ga_B.csv"
+          python run.py --algo ga --population 20 --mutation 0.7 --set B --stride 100 --out "$RUNNER_TEMP/ga_B.csv"
           python run.py --algo bb --set B --stride 100 --time-limit 5 --out "$RUNNER_TEMP/bb_B.csv"
