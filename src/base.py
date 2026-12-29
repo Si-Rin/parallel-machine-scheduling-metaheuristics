@@ -15,11 +15,12 @@ class Solution:
     starts: tuple[int, ...]     # starts[job] = start time of the job
     makespan: int
     elapsed: float = 0.0        # seconds spent by the algorithm
+    extra: tuple = ()           # optional (name, value) pairs, e.g. B&B statistics
 
 
-def build_solution(inst: Instance, machines, starts, elapsed: float = 0.0) -> Solution:
+def build_solution(inst: Instance, machines, starts, elapsed: float = 0.0, extra: tuple = ()) -> Solution:
     makespan = max(s + d for s, d in zip(starts, inst.durations))
-    return Solution(tuple(machines), tuple(starts), makespan, elapsed)
+    return Solution(tuple(machines), tuple(starts), makespan, elapsed, extra)
 
 
 def _assert_no_overlap(intervals: list[tuple[int, int, int]], label: str, gap: int = 0) -> None:
@@ -65,4 +66,5 @@ class Scheduler(ABC):
     def solve(self, inst: Instance) -> Solution:
         t0 = perf_counter()
         machines, starts = self._schedule(inst)
-        return build_solution(inst, machines, starts, perf_counter() - t0)
+        extra = tuple(getattr(self, "info", {}).items())     # set by algorithms that report statistics
+        return build_solution(inst, machines, starts, perf_counter() - t0, extra)
