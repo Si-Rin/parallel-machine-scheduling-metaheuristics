@@ -21,8 +21,7 @@ Lower bound at a node (a valid lower bound on every completion of the node)
     * the mold chain bound: the remaining jobs of a mold run one after the other,
       with a gap u_k between two uses.
 
-Upper bound at the root (warm start; the assignment suggests using a heuristic
-solution to help the exact method): ``"heuristic"`` = best of Greedy/SPT/LPT;
+Upper bound at the root (warm start: a good incumbent prunes the tree early): ``"heuristic"`` = best of Greedy/SPT/LPT;
 ``"ga"`` = a short Genetic Algorithm run; ``"portfolio"`` (default) = the GA, and
 only if it does not reach the lower bound, also Simulated Annealing and Tabu Search,
 keeping the best of the three. Reaching the lower bound proves optimality at once. The search is depth first;

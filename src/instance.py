@@ -7,7 +7,7 @@ Problem P2 | mold, unavailability | Cmax
   * (instances B only) after each use of mold k, that mold is unavailable
     for u_k time units: if job i then job j use mold k, then
         start_j >= end_i + u_k
-    (assumption: it applies whatever machine the two jobs run on).
+    (this applies whatever machine the two jobs run on).
     Instances A are the special case u_k = 0 for every mold;
   * goal: minimise the makespan (completion time of the last job).
 
